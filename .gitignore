@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Local secrets
+.env
+
+# Scan results: the .http packet log keeps unmasked Set-Cookie values
+webker-*.csv
+webker-*.json
+*.review.md
+*.http
+
+# macOS
+.DS_Store
