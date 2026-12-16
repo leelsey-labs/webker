@@ -315,8 +315,8 @@ CHECKS = {
             """추가 요청을 포함한 모든 응답의 Set-Cookie에 Secure 속성이 없으면 세션 쿠키는 FAIL, 그 밖의 쿠키는
             용도 확인을 위해 REVIEW. 만료(삭제용) 쿠키는 N/A."""),
     "2-2": ("쿠키 HttpOnly 속성 미설정 (ASP.NET_SessionId 등)",
-            """추가 요청을 포함한 모든 응답의 Set-Cookie에 HttpOnly 속성이 없으면 세션 쿠키는 FAIL, 그 밖의 쿠키는
-            용도 확인을 위해 REVIEW. 만료(삭제용) 쿠키는 N/A."""),
+            """추가 요청을 포함한 모든 응답의 Set-Cookie에 HttpOnly 속성이 없으면 REVIEW. 세션 쿠키 여부는 이름으로만
+            판단하고 스크립트가 읽어야 하는 쿠키도 있으므로 직접 확인(세션 쿠키로 표시된 것부터). 만료(삭제용) 쿠키는 N/A."""),
     "2-3": ("쿠키 SameSite 속성 미설정",
             """추가 요청을 포함한 모든 응답의 Set-Cookie에서 SameSite가 Lax/Strict면 PASS. 없거나 잘못된 값이면
             세션 쿠키는 FAIL, 그 밖의 쿠키는 REVIEW. SameSite=None은 교차 사이트 전송을 허용하므로 REVIEW.

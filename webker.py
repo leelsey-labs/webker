@@ -728,9 +728,11 @@ def cookie_secure(cookie: Cookie) -> Tuple[str, str]:
 @check("2-2", "Cookie HttpOnly attribute not set (ASP.NET_SessionId, etc.)", LAST)
 @each_cookie("responses")
 def cookie_httponly(cookie: Cookie) -> Tuple[str, str]:
-    """For each Set-Cookie without the HttpOnly attribute in any response, probes included: FAIL for session cookies,
-    REVIEW for other cookies so that their purpose is checked. Expired (deletion) cookies are N/A."""
-    return flag(cookie, "httponly" in cookie.attrs, "HttpOnly")
+    """For each Set-Cookie without the HttpOnly attribute in any response, probes included: REVIEW, as a session
+    cookie is told only by its name and some cookies must be readable by scripts (check those marked as session
+    first). Expired (deletion) cookies are N/A."""
+    status, note = flag(cookie, "httponly" in cookie.attrs, "HttpOnly")
+    return (REVIEW if status == FAIL else status), note
 
 
 @check("2-3", "Cookie SameSite attribute not set", LAST)
