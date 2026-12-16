@@ -136,3 +136,7 @@ python3 webker.py https://www.example.com/
 - `TRACE`, `PROPFIND`, `OPTIONS`, 임의 `Host`·`X-Forwarded-*` 헤더, 자격 증명 없는 NTLM 협상 메시지도 보냅니다. Host 헤더 요청에는 캐시를 오염시키지 않도록 요청마다 고유 쿼리를 붙입니다.
 - 로그인은 하지 않습니다. 세션 고정(6-4)은 로그인 전후를 직접 확인해야 합니다.
 - 요청이 연속 3회 실패하거나 요청 제한(429)에 걸리면 남은 추가 요청을 보내지 않고 `ERROR`로 남깁니다.
+
+## 라이선스
+
+Webker는 [MIT 라이선스](LICENSE)를 따릅니다.

@@ -136,3 +136,7 @@ Run Webker only against systems you are authorised to test.
 - `TRACE`, `PROPFIND`, `OPTIONS`, random `Host` and `X-Forwarded-*` headers and an NTLM negotiate message without credentials are also sent. Each Host header probe carries a unique query so that no cache is poisoned.
 - No login is performed. Session fixation (6-4) still needs a manual check across login.
 - After three consecutive failed or rate-limited (429) requests, the remaining probes are skipped and reported as `ERROR`.
+
+## License
+
+Webker is released under the [MIT License](LICENSE).
